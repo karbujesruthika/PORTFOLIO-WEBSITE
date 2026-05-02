@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karbuje Sruthika | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:#faf7f2;--white:#ffffff;--ink:#1a1a2e;--slate:#3d3d5c;
+      --accent:#7c3aed;--accent2:#f59e0b;--soft:#f5f0ff;--border:#e5e0f5;
+      --mint:#f0fdf4;--shadow:0 4px 32px rgba(124,58,237,0.10);--success:#10b981;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 6%;background:rgba(250,247,242,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--accent);text-decoration:none;}
+    .nav-links{display:flex;gap:1.5rem;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--slate);font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+    .nav-links a:hover{color:var(--accent);}
+    .nav-cta{background:var(--accent);color:#fff;padding:0.55rem 1.4rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.88rem;}
+    .hero{min-height:100vh;display:flex;align-items:center;padding:7rem 6% 4rem;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;top:-100px;right:-100px;width:560px;height:560px;background:radial-gradient(circle,rgba(124,58,237,0.11) 0%,transparent 70%);border-radius:50%;}
+    .hero::after{content:'';position:absolute;bottom:-60px;left:8%;width:320px;height:320px;background:radial-gradient(circle,rgba(245,158,11,0.09) 0%,transparent 70%);border-radius:50%;}
+    .hero-content{max-width:700px;z-index:1;}
+    .hero-tag{display:inline-block;background:var(--soft);color:var(--accent);font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;margin-bottom:1.5rem;border:1px solid rgba(124,58,237,0.2);}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.2rem;}
+    .hero h1 span{color:var(--accent);}
+    .hero-sub{font-size:1.05rem;color:var(--slate);line-height:1.8;max-width:540px;margin-bottom:2.5rem;}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+    .btn-primary{display:inline-block;background:var(--accent);color:#fff;padding:0.85rem 2rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.95rem;border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(124,58,237,0.3);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,0.4);}
+    .btn-outline{display:inline-block;border:2px solid var(--accent);color:var(--accent);padding:0.85rem 2rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all 0.2s;}
+    .btn-outline:hover{background:var(--accent);color:#fff;}
+    .hero-badges{display:flex;gap:2rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);}
+    .badge-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--accent);display:block;}
+    .badge-label{font-size:0.78rem;color:var(--slate);font-weight:500;}
+    section{padding:6rem 6%;}
+    .section-tag{font-size:0.78rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem;}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:900;color:var(--ink);margin-bottom:1rem;line-height:1.2;}
+    .section-desc{color:var(--slate);font-size:1rem;line-height:1.8;max-width:560px;margin-bottom:3rem;}
+    #about{background:var(--white);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+    .about-card{background:var(--cream);border-radius:24px;padding:2.5rem;border:1px solid var(--border);}
+    .about-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem;color:var(--ink);}
+    .about-card p{color:var(--slate);line-height:1.8;font-size:0.93rem;}
+    .info-row{display:flex;gap:0.8rem;align-items:flex-start;margin-top:1rem;}
+    .info-icon{font-size:1.1rem;margin-top:2px;flex-shrink:0;}
+    .info-text{font-size:0.88rem;color:var(--slate);line-height:1.5;}
+    .info-text strong{color:var(--ink);display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1px;}
+
+    /* INTERNSHIPS */
+    #internships{background:var(--soft);}
+    .internships-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+    .intern-card{background:var(--white);border:1px solid var(--border);border-radius:22px;padding:2rem;transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden;}
+    .intern-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+    .intern-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+    .intern-logo{font-size:2.2rem;margin-bottom:1rem;display:block;}
+    .intern-company{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:0.4rem;}
+    .intern-role{display:inline-block;background:rgba(124,58,237,0.1);color:var(--accent);font-size:0.75rem;font-weight:600;padding:0.25rem 0.8rem;border-radius:50px;margin-bottom:0.8rem;}
+    .intern-desc{font-size:0.87rem;color:var(--slate);line-height:1.65;}
+    .intern-badge{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.72rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:100px;margin-top:0.8rem;}
+    .badge-current{background:#dcfce7;color:#166534;}
+    .badge-done{background:var(--mint);color:#2e7d5e;}
+
+    /* SKILLS */
+    #skills{background:var(--cream);}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1.5rem;}
+    .skill-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:1.8rem;text-align:center;transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden;}
+    .skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+    .skill-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+    .skill-card:hover::before{transform:scaleX(1);}
+    .skill-icon{font-size:2.2rem;margin-bottom:0.8rem;display:block;}
+    .skill-name{font-weight:700;color:var(--ink);font-size:0.95rem;margin-bottom:0.4rem;}
+    .skill-desc{font-size:0.8rem;color:var(--slate);line-height:1.5;}
+
+    /* PROJECTS */
+    #projects{background:var(--white);}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;}
+    .project-card{background:var(--cream);border-radius:24px;padding:2.5rem;border:1px solid var(--border);transition:transform 0.25s,box-shadow 0.25s;}
+    .project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+    .project-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(124,58,237,0.12);line-height:1;}
+    .project-tag{display:inline-block;background:rgba(124,58,237,0.1);color:var(--accent);font-size:0.75rem;font-weight:600;padding:0.3rem 0.8rem;border-radius:100px;margin-bottom:1rem;}
+    .project-card h3{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:1rem;line-height:1.3;}
+    .project-card p{color:var(--slate);font-size:0.92rem;line-height:1.8;margin-bottom:1.5rem;}
+    .tech-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+    .pill{background:var(--white);color:var(--slate);font-size:0.75rem;font-weight:600;padding:0.3rem 0.8rem;border-radius:100px;border:1px solid var(--border);}
+
+    /* CERTS */
+    #certifications{background:var(--soft);}
+    .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;}
+    .cert-card{background:var(--white);border-radius:20px;padding:1.8rem;border:1px solid var(--border);transition:transform 0.25s,box-shadow 0.25s;display:flex;flex-direction:column;gap:0.6rem;}
+    .cert-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+    .cert-logo{font-size:1.8rem;}
+    .cert-platform{font-size:0.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;}
+    .cert-name{font-weight:600;color:var(--ink);font-size:0.9rem;line-height:1.4;}
+    .cert-date{font-size:0.77rem;color:var(--slate);}
+    .cert-badge{display:inline-flex;align-items:center;gap:0.3rem;background:var(--mint);color:#2e7d5e;font-size:0.72rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:100px;width:fit-content;}
+
+    /* CONTACT */
+    #contact{background:var(--white);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+    .contact-links{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.5rem;}
+    .contact-link{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;border-radius:16px;background:var(--cream);border:1px solid var(--border);text-decoration:none;color:var(--ink);transition:all 0.2s;}
+    .contact-link:hover{border-color:var(--accent);background:var(--soft);transform:translateX(4px);}
+    .contact-link-icon{font-size:1.5rem;}
+    .contact-link-info strong{display:block;font-size:0.85rem;font-weight:600;}
+    .contact-link-info span{font-size:0.8rem;color:var(--slate);}
+    .contact-form{display:flex;flex-direction:column;gap:1rem;}
+    .form-group{display:flex;flex-direction:column;gap:0.4rem;}
+    .form-group label{font-size:0.82rem;font-weight:600;color:var(--slate);}
+    .form-group input,.form-group textarea{padding:0.9rem 1.1rem;border:1px solid var(--border);border-radius:12px;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:0.92rem;transition:border-color 0.2s;outline:none;}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--accent);}
+    .form-group textarea{resize:vertical;min-height:120px;}
+    .form-submit{background:var(--accent);color:#fff;border:none;padding:0.9rem;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+    .form-submit:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,0.3);}
+    footer{background:var(--ink);color:rgba(255,255,255,0.55);text-align:center;padding:2.5rem 6%;font-size:0.88rem;}
+    footer span{color:var(--accent2);}
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem;}
+      section{padding:4rem 5%;}
+      .hero{padding:6rem 5% 3rem;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">KS.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#internships">Internships</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/sruthika-karbuje-58b1a835b" target="_blank" class="nav-cta">LinkedIn ↗</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">👋 Welcome to my Portfolio</div>
+    <h1>Karbuje<br/><span>Sruthika</span></h1>
+    <p class="hero-sub">B.E. Information Technology student with 4 internships in AI, Full Stack & Software Development. Passionate about building intelligent systems that solve real-world problems.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-badges">
+      <div><span class="badge-num">4</span><span class="badge-label">Internships</span></div>
+      <div><span class="badge-num">2+</span><span class="badge-label">Projects</span></div>
+      <div><span class="badge-num">6+</span><span class="badge-label">Certificates</span></div>
+      <div><span class="badge-num">4+</span><span class="badge-label">Tech Skills</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-tag">About Me</p>
+  <h2 class="section-title">Who I Am</h2>
+  <p class="section-desc">A driven IT student from Stanley Engineering College for Women, Hyderabad, with multiple internships and a passion for AI and technology.</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>My Background</h3>
+      <p>I am a B.E. Information Technology student at Stanley Engineering College for Women, Hyderabad. I have completed multiple internships in AI, Full Stack Development, and AI-Driven Software Development. I also participated in the Microsoft AI Innovators Hub Conference at Tech Mahindra, Hitech City.</p>
+      <div class="info-row"><span class="info-icon">🎓</span><div class="info-text"><strong>Education</strong>Stanley Engineering College for Women — B.E. IT, Hyderabad</div></div>
+      <div class="info-row"><span class="info-icon">💼</span><div class="info-text"><strong>Experience</strong>4 Internships — AI, Full Stack & Software Development</div></div>
+      <div class="info-row"><span class="info-icon">🏆</span><div class="info-text"><strong>Achievement</strong>Tech Lead — Summer of AI Internship, VIEMAM AT</div></div>
+      <div class="info-row"><span class="info-icon">📍</span><div class="info-text"><strong>Location</strong>Hyderabad, Telangana, India</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.5rem;">
+      <div class="about-card" style="background:rgba(124,58,237,0.06);">
+        <h3>🎯 Current Focus</h3>
+        <p>Currently interning at Thiranex as a Full Stack Development Intern, building real-world web applications while exploring AI-powered systems and cybersecurity solutions.</p>
+      </div>
+      <div class="about-card" style="background:rgba(245,158,11,0.07);">
+        <h3>💡 Interests</h3>
+        <p>Artificial Intelligence · Machine Learning · IoT · Cybersecurity · Full Stack Development · Cloud Computing · Compiler Design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="internships">
+  <p class="section-tag">Experience</p>
+  <h2 class="section-title">Internships</h2>
+  <p class="section-desc">Hands-on industry experience across AI, full-stack development, and software engineering.</p>
+  <div class="internships-grid">
+    <div class="intern-card">
+      <span class="intern-logo">🔷</span>
+      <div class="intern-company">Thiranex</div>
+      <span class="intern-role">Full Stack Development Intern</span>
+      <p class="intern-desc">Developing full-stack web applications using modern technologies. Working on real-world projects involving frontend and backend development as part of the Skill Development & Future Tech program.</p>
+      <div class="intern-badge badge-current">🟢 Current</div>
+    </div>
+    <div class="intern-card">
+      <span class="intern-logo">🤖</span>
+      <div class="intern-company">CodTech IT Solutions</div>
+      <span class="intern-role">Artificial Intelligence Intern</span>
+      <p class="intern-desc">Successfully completed the AI internship program working on intelligent systems and machine learning applications. Awarded Certificate of Internship Experience (ID: CT04DA947).</p>
+      <div class="intern-badge badge-done">✅ Completed</div>
+    </div>
+    <div class="intern-card">
+      <span class="intern-logo">🏛️</span>
+      <div class="intern-company">Pantech Solutions & SVNIT</div>
+      <span class="intern-role">AI Driven Software Development</span>
+      <p class="intern-desc">Collaborated with Pantech Solutions and Sardar Vallabhbhai National Institute of Technology (SVNIT) on AI-driven software development, gaining research-level exposure to intelligent software systems.</p>
+      <div class="intern-badge badge-done">✅ Completed</div>
+    </div>
+    <div class="intern-card">
+      <span class="intern-logo">🏅</span>
+      <div class="intern-company">VIEMAM AT · Meta · Swecha</div>
+      <span class="intern-role">Summer of AI — Tech Lead</span>
+      <p class="intern-desc">Served as Tech Lead during the 8-week Summer of AI Internship. Addressed intern queries, resolved technical doubts, and contributed to the efficient organisation of the internship program.</p>
+      <div class="intern-badge badge-done">✅ Completed</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-tag">What I Know</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><span class="skill-icon">🐍</span><div class="skill-name">Python</div><div class="skill-desc">AI/ML, automation & backend scripting</div></div>
+    <div class="skill-card"><span class="skill-icon">☕</span><div class="skill-name">Java</div><div class="skill-desc">OOP, algorithms & software development</div></div>
+    <div class="skill-card"><span class="skill-icon">🌐</span><div class="skill-name">Full Stack</div><div class="skill-desc">HTML, CSS, JS, Flask — end-to-end</div></div>
+    <div class="skill-card"><span class="skill-icon">📡</span><div class="skill-name">IoT</div><div class="skill-desc">Connected devices & sensor integration</div></div>
+    <div class="skill-card"><span class="skill-icon">🤖</span><div class="skill-name">AI / ML</div><div class="skill-desc">Machine learning, NLP, intelligent systems</div></div>
+    <div class="skill-card"><span class="skill-icon">🔒</span><div class="skill-name">Cybersecurity</div><div class="skill-desc">Dark web monitoring & threat analysis</div></div>
+    <div class="skill-card"><span class="skill-icon">☁️</span><div class="skill-name">Cloud Computing</div><div class="skill-desc">Google Cloud AI & deployment</div></div>
+    <div class="skill-card"><span class="skill-icon">⚙️</span><div class="skill-name">Compiler Design</div><div class="skill-desc">Lexical analysis, parsing & code generation</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-tag">My Work</p>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <span class="project-tag">AI · NLP · Machine Learning</span>
+      <h3>Smart Resume Analyzer</h3>
+      <p>An AI-powered web application that analyzes resumes using NLP. Automatically extracts skills and experience, matches candidates to relevant job roles, and provides personalized improvement suggestions to boost interview success rates.</p>
+      <div class="tech-pills"><span class="pill">Python</span><span class="pill">NLP</span><span class="pill">Machine Learning</span><span class="pill">Flask</span><span class="pill">HTML/CSS</span></div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <span class="project-tag">Cybersecurity · AI · Monitoring</span>
+      <h3>Dark Web Monitoring System</h3>
+      <p>An intelligent cybersecurity tool that monitors dark web forums and data leak sites in real time. Detects compromised credentials and personal data exposure using AI-driven analysis, sending instant alerts to protect individuals and organisations from data breaches.</p>
+      <div class="tech-pills"><span class="pill">Python</span><span class="pill">AI / ML</span><span class="pill">Web Scraping</span><span class="pill">Cybersecurity</span><span class="pill">Real-time Alerts</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <p class="section-tag">Achievements</p>
+  <h2 class="section-title">Certifications & Awards</h2>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-logo">🏢</div><div class="cert-platform">CodTech IT Solutions</div><div class="cert-name">Artificial Intelligence Internship Certificate</div><div class="cert-date">ID: CT04DA947</div><div class="cert-badge">✅ Verified</div></div>
+    <div class="cert-card"><div class="cert-logo">🏅</div><div class="cert-platform">VIEMAM AT · Meta · Swecha</div><div class="cert-name">Summer of AI Internship — Tech Lead</div><div class="cert-date">8 Week Program</div><div class="cert-badge">✅ Verified</div></div>
+    <div class="cert-card"><div class="cert-logo">🤖</div><div class="cert-platform">Microsoft AI Innovators Hub</div><div class="cert-name">Certificate of Appreciation — AI Conference Hyderabad</div><div class="cert-date">April 11, 2026 · Tech Mahindra, Hitech City</div><div class="cert-badge">✅ Awarded</div></div>
+    <div class="cert-card"><div class="cert-logo">☁️</div><div class="cert-platform">Google Cloud · Simplilearn</div><div class="cert-name">Innovating with Google Cloud AI</div><div class="cert-date">November 4, 2025 · Code: 9319545</div><div class="cert-badge">✅ Verified</div></div>
+    <div class="cert-card"><div class="cert-logo">📡</div><div class="cert-platform">Simplilearn SkillUp</div><div class="cert-name">Introduction to IoT</div><div class="cert-date">October 29, 2025 · Code: 9272290</div><div class="cert-badge">✅ Verified</div></div>
+    <div class="cert-card"><div class="cert-logo">🎓</div><div class="cert-platform">European Open University</div><div class="cert-name">Compiler Design — Professional Certificate Program</div><div class="cert-date">November 7, 2025</div><div class="cert-badge">✅ Verified</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-tag">Let's Connect</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <p class="section-desc">Open to opportunities, collaborations, and conversations about AI and tech.</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/sruthika-karbuje-58b1a835b" target="_blank" class="contact-link"><span class="contact-link-icon">💼</span><div class="contact-link-info"><strong>LinkedIn</strong><span>Karbuje Sruthika</span></div></a>
+        <a href="mailto:karbujesruthika@gmail.com" class="contact-link"><span class="contact-link-icon">📧</span><div class="contact-link-info"><strong>Email</strong><span>karbujesruthika@gmail.com</span></div></a>
+        <a href="https://github.com/karbujesruthika" target="_blank" class="contact-link"><span class="contact-link-icon">🐙</span><div class="contact-link-info"><strong>GitHub</strong><span>Portfolio & Projects</span></div></a>
+        <div class="contact-link" style="cursor:default;"><span class="contact-link-icon">📍</span><div class="contact-link-info"><strong>Location</strong><span>Hyderabad, Telangana, India</span></div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Doe"/></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"/></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Hi Sruthika, I'd like to connect about..."></textarea></div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Karbuje Sruthika</span> · B.E. Information Technology · Hyderabad, India</p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;">Stanley Engineering College for Women | 4 Internships · 6 Certifications</p>
+</footer>
+
+</body>
+</html>

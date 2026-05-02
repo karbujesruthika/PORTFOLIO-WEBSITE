@@ -1,0 +1,18 @@
+# Requirements for Personal Portfolio Website
+
+# Frontend Technologies
+HTML5
+CSS3
+JavaScript
+
+# Development Environment
+VS Code
+
+# Browser Support
+Google Chrome
+Mozilla Firefox
+Microsoft Edge
+
+# Optional Tools
+Git
+GitHub Pages
